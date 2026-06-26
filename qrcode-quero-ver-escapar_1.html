@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code — Quero Ver Escapar</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1a0a2e 0%, #16213e 40%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 20px;
+    padding: 48px 52px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.6), 0 0 60px rgba(212,175,55,0.08);
+    position: relative;
+  }
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 40px; height: 40px;
+    border-color: #d4af37;
+    border-style: solid;
+  }
+  .card::before { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+  .card::after  { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+  h1 {
+    font-size: 24px;
+    font-weight: 900;
+    color: #d4af37;
+    letter-spacing: 1.5px;
+    margin: 16px 0 4px;
+    text-shadow: 0 0 20px rgba(212,175,55,0.45);
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #8899aa;
+    margin-bottom: 28px;
+  }
+  .qr-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 0 3px rgba(212,175,55,0.6);
+    margin-bottom: 24px;
+  }
+  .qr-wrap img {
+    display: block;
+    width: 260px;
+    height: 260px;
+    image-rendering: pixelated;
+  }
+  .url-box {
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #d4af37;
+    word-break: break-all;
+    margin-bottom: 22px;
+  }
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .badge {
+    background: rgba(212,175,55,0.12);
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: #d4af37;
+    font-weight: 600;
+  }
+  .instruction {
+    font-size: 14px;
+    color: #aabbcc;
+    line-height: 1.7;
+  }
+  .instruction strong { color: #e8d5a3; }
+  .footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px;
+    color: #556677;
+  }
+  @media print {
+    body { background: white; min-height: unset; }
+    .card { border: 2px solid #333; box-shadow: none; background: white; }
+    .card::before, .card::after { border-color: #333; }
+    h1 { color: #222; text-shadow: none; }
+    .url-box, .badge { border-color: #666; color: #333; background: #f5f5f5; }
+    .subtitle, .instruction, .footer { color: #444; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <svg width="64" height="50" viewBox="0 0 120 90">
+    <polygon points="60,5 5,85 115,85" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+    <line x1="60" y1="5" x2="60" y2="85" stroke="#d4af37" stroke-width="1.2" opacity="0.4"/>
+    <line x1="32" y1="50" x2="88" y2="50" stroke="#d4af37" stroke-width="1.2" opacity="0.4"/>
+    <circle cx="60" cy="36" r="9" fill="#d4af37" opacity="0.9"/>
+    <line x1="55" y1="31" x2="65" y2="31" stroke="#000" stroke-width="1.8"/>
+    <line x1="60" y1="26" x2="60" y2="41" stroke="#000" stroke-width="1.8"/>
+  </svg>
+
+  <h1>🏛️ QUERO VER ESCAPAR</h1>
+  <div class="subtitle">Escape Room Escolar · 5º ano do Ensino Fundamental</div>
+
+  <div class="qr-wrap">
+    <img src="data:image/png;base64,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" alt="QR Code" title="Aponte a câmera para acessar a apresentação">
+  </div>
+
+  <div class="url-box">🔗 tiny-hummingbird-bc99bd.netlify.app</div>
+
+  <div class="badge-row">
+    <span class="badge">📚 GRUPO 4</span>
+    <span class="badge">🎮 5 Aulas</span>
+    <span class="badge">📐 Interdisciplinar</span>
+  </div>
+
+  <p class="instruction">
+    Aponte a câmera do celular para o QR Code<br>
+    para acessar a <strong>apresentação completa</strong> do projeto.
+  </p>
+
+  <div class="footer">
+    Letramento Digital para Educação Básica · Apresentação dia 27<br>
+    Grupo 4 — São Carlos
+  </div>
+
+</div>
+</body>
+</html>
